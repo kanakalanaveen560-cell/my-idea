@@ -1,0 +1,62 @@
+/* 2026 brand refresh: supplied mark in the header and as a site watermark. */
+body {
+  position: relative;
+  overflow-x: hidden;
+  background: #f4f0e9;
+}
+
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: url("assets/mancave-logo.jpeg") center 42% / min(76vw, 760px) auto no-repeat;
+  opacity: 0.065;
+  filter: grayscale(1) contrast(1.15);
+}
+
+.ticker,
+.header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  background: rgba(235, 230, 220, 0.92);
+}
+
+.intro,
+.collections,
+.visit {
+  background: rgba(244, 240, 233, 0.82);
+}
+
+.header {
+  border-bottom: 1px solid rgba(22, 23, 20, 0.12);
+}
+
+/* Supplied brand mark in the primary site header. */
+.header .logo {
+  display: flex;
+  align-items: center;
+  width: 88px;
+  height: 70px;
+}
+
+.header .logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 720px) {
+  .header .logo {
+    width: 71px;
+    height: 58px;
+  }
+}
